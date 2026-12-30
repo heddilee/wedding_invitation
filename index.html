@@ -12,7 +12,7 @@
   <!-- 카카오톡·문자 공유 미리보기 (배포 후 도메인으로 바꾸세요) -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="김우진 ♥ 이해리 결혼합니다">
-  <meta property="og:description" content="입장권이 도착했어요 · 2028.01.15 SAT 16:00 · 라브르 에드니아">
+  <meta property="og:description" content="2028년 1월 15일 토요일 오후 4시 라브르 에드니아">
   <meta property="og:image" content="https://heddilee.github.io/wedding_invitation/images/og.jpg">
   <meta property="og:url" content="https://heddilee.github.io/wedding_invitation/">
 
@@ -156,6 +156,16 @@
     .venue-name { font-family: var(--ticket-font); font-size: 18px; }
     .venue-addr { font-size: 14px; color: var(--muted); margin-top: 4px; }
     .map-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 24px 0 32px; }
+    .map-wrap { position: relative; margin-top: 22px; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #e9ecf2; }
+    .map-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .map-wrap.locked iframe { pointer-events: none; }
+    .map-lock { position: absolute; top: 10px; left: 10px; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+    .map-lock svg { width: 20px; height: 20px; }
+    .map-wrap .ul, .map-wrap:not(.locked) .lk { display: none; }
+    .map-wrap:not(.locked) .ul { display: block; }
+    .map-hint { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); background: rgba(28,37,65,.78); color: #fff; font-size: 12px; padding: 5px 12px; border-radius: 14px; white-space: nowrap; transition: opacity .3s; }
+    .map-wrap:not(.locked) .map-hint { opacity: 0; }
+    .map-wrap + .map-btns { margin-top: 10px; }
     .info-block { text-align: left; border-top: 1px solid var(--line); padding: 18px 0; }
     .info-block h3 { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
     .info-block p { font-size: 14px; color: var(--muted); }
@@ -297,6 +307,16 @@
     <div class="venue-name">라브르 에드니아</div>
     <!-- TODO: 주소를 홀에 한 번 더 확인하세요 -->
     <div class="venue-addr" id="venueAddr">서울 송파구 백제고분로 95</div>
+    <div class="map-wrap locked" id="mapWrap">
+      <!-- 지도: 키 없이 쓰는 구글 지도 임베드. 주소가 바뀌면 q= 뒤만 고치세요 -->
+      <iframe title="라브르 에드니아 위치" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EB%B0%B1%EC%A0%9C%EA%B3%A0%EB%B6%84%EB%A1%9C%2095&z=17&hl=ko&output=embed"></iframe>
+      <button class="map-lock" id="mapLock" type="button" aria-label="지도 움직이기 켜기/끄기">
+        <svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <svg class="ul" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>
+      </button>
+      <div class="map-hint">자물쇠를 누르면 지도를 움직일 수 있어요</div>
+    </div>
     <div class="map-btns" style="grid-template-columns:1fr 1fr 1fr">
       <a class="btn" href="https://map.naver.com/p/search/%EB%9D%BC%EB%B8%8C%EB%A5%B4%20%EC%97%90%EB%93%9C%EB%8B%88%EC%95%84" target="_blank" rel="noopener">네이버 지도</a>
       <a class="btn" href="https://map.kakao.com/?q=%EB%9D%BC%EB%B8%8C%EB%A5%B4%20%EC%97%90%EB%93%9C%EB%8B%88%EC%95%84" target="_blank" rel="noopener">카카오맵</a>
@@ -591,6 +611,9 @@
     $('#cStamp').textContent = no ? 'WITH LOVE' : 'CONFIRMED';
     $('#rsvpDone').classList.add('show');
   }
+
+  // ===== 지도 잠금 (스크롤하다 지도가 움직이지 않게) =====
+  $('#mapLock').addEventListener('click', () => $('#mapWrap').classList.toggle('locked'));
 
   // ===== 배경음악 =====
   // 모바일 브라우저는 사용자가 화면을 한 번 터치하기 전에는 소리 재생을 막아요.
