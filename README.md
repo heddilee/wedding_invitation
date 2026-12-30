@@ -71,6 +71,8 @@ audio/
 - 시판 음원은 공개 웹페이지에 올리면 저작권 문제가 생길 수 있어요.
   YouTube 오디오 보관함, Pixabay Music 같은 무료 음원을 쓰면 안전해요.
 
+- 현재 `bgm.mp3`: "Pop Groove" by ginodada (Pixabay, Pixabay Content License)
+
 ## 5. 카카오톡 공유 썸네일이 안 바뀔 때
 
 카카오 개발자 사이트 > 도구 > 공유 디버거 에서 URL 입력 후 **캐시 초기화**
