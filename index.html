@@ -119,12 +119,6 @@
     .bgm-btn:not(.muted) .on { animation: spin 6s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* 연락하기 */
-    .contact-list { margin-top: 18px; text-align: left; }
-    .contact-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 4px; border-top: 1px solid var(--line); font-size: 14px; }
-    .contact-row .who { color: var(--muted); font-size: 13px; margin-right: 8px; }
-    .contact-row .acts { display: flex; gap: 6px; }
-    .contact-row .acts a { padding: 7px 12px; font-size: 13px; }
 
     /* 인사말 */
     .greeting p { font-family: var(--ticket-font); font-size: 15px; line-height: 2.1; }
@@ -272,16 +266,6 @@
       <div>아버지 · 어머니 <span class="rel">의 딸</span> <b>이해리</b></div>
     </div>
 
-    <!-- TODO: 연락처 (필요 없는 줄은 지워도 돼요) -->
-    <details class="acc" style="margin-top:36px">
-      <summary>연락하기</summary>
-      <div class="contact-list" style="padding:0 14px 6px">
-        <div class="contact-row"><span><span class="who">신랑</span>김우진</span>
-          <span class="acts"><a class="btn" href="tel:010-0000-0000">전화</a><a class="btn" href="sms:010-0000-0000">문자</a></span></div>
-        <div class="contact-row"><span><span class="who">신부</span>이해리</span>
-          <span class="acts"><a class="btn" href="tel:010-0000-0000">전화</a><a class="btn" href="sms:010-0000-0000">문자</a></span></div>
-      </div>
-    </details>
   </section>
 
   <!-- ③ 일시 · 달력 -->
